@@ -23,6 +23,10 @@ python bot.py
 
 Развёртывание, обновление и откат описаны в [DOCKER.md](DOCKER.md).
 
-## Деплой через git
+## Деплой
 
-На сервере один раз выполняется [`git-server-setup.sh`](git-server-setup.sh): создаётся bare-репозиторий и хук, который собирает и перезапускает контейнер. Дальше обновление — это `git push prod main`. Подробности в [DOCKER.md](DOCKER.md).
+- Серверный скрипт [`deploy.sh`](deploy.sh): `git pull`, сборка образа и запуск контейнера.
+- Инструкция для администратора — [ADMIN.md](ADMIN.md).
+- Варианты ручного деплоя и отката — [DOCKER.md](DOCKER.md).
+
+Из Windows: `.\build.bat -Save` (готовый образ) или `.\deploy.bat USER@IP` (сборка на сервере).

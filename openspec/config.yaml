@@ -1,0 +1,31 @@
+schema: spec-driven
+
+context: |
+  Проект: Telegram-бот «Тайный Санта» на Python 3 + aiogram 3.x.
+  Вся логика — в одном файле bot.py (~3100 строк); запуск через botStart.ps1 / botStart.bat.
+  База: SQLite (book_santa.db) через aiosqlite. Таблицы: users, assignments, assignments_archive, settings.
+  Миграции идемпотентны и выполняются в коде при старте: CREATE TABLE IF NOT EXISTS и ALTER TABLE ... ADD COLUMN под проверкой наличия столбца.
+  Секреты: BOT_TOKEN хранится в «Диспетчере учётных данных» Windows (keyring, service "secretbook_bot"); остальные настройки читаются из .env рядом с bot.py.
+  Пользовательские тексты, кнопки и сообщения — на русском языке.
+  Особенности: FSM-состояния aiogram для диалогов, инлайн-клавиатуры, рассылки с обработкой TelegramRetryAfter и TelegramForbiddenError (пометка blocked).
+
+  Правила, которые нужно соблюдать в изменениях:
+  - Не ломать существующие данные: любые изменения схемы БД — только идемпотентная миграция в коде.
+  - Секреты не попадают в логи, сообщения и git: токен берётся из keyring или .env.
+  - Новые пользовательские тексты — на русском, в стиле существующих сообщений.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise

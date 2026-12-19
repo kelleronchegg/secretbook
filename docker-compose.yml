@@ -1,0 +1,19 @@
+services:
+  bot:
+    build: .
+    image: secretbook-bot:latest
+    container_name: secretbook-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # База лежит на смонтированном volume, а не внутри образа.
+      DB_FILE: /data/book_santa.db
+      TZ: Europe/Moscow
+    volumes:
+      - ./data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

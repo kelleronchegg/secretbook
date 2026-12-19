@@ -1,0 +1,32 @@
+# Секреты и локальные данные не должны попадать в образ
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Локальная разработка и служебные файлы
+__pycache__/
+*.pyc
+backups/
+data/
+.agents/
+openspec/
+.git/
+.gitignore
+
+# Файлы, не нужные внутри образа
+*.bat
+*.ps1
+docker-compose.yml
+Dockerfile
+.dockerignore
+README.md
+DOCKER.md
+backup.sh
+dist/
+*.tar
+*.tar.gz
+*.tgz

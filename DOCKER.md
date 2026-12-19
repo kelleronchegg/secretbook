@@ -214,10 +214,14 @@ docker compose up -d
 
 Сервер сам собирает образ после `git push`; Docker Hub и CI не нужны.
 
-Один раз на сервере (как пользователь, который будет пушить):
+Скопируй скрипт на сервер и запусти один раз (как пользователь, который будет пушить):
+
+```powershell
+scp git-server-setup.sh USER@IP:~/
+```
 
 ```bash
-sudo bash git-server-setup.sh /opt/secretbook /opt/git/secretbook.git
+sudo bash ~/git-server-setup.sh /opt/secretbook /opt/git/secretbook.git
 ```
 
 Скрипт создаёт bare-репозиторий `/opt/git/secretbook.git` и хук `post-receive`, который при пуше делает `git checkout -f` в `/opt/secretbook` и `docker compose up -d --build`. Перед первым пушем в `/opt/secretbook` должны уже лежать `.env` и база в `data/book_santa.db` — git их не переносит.

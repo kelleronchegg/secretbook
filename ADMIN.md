@@ -19,7 +19,15 @@
 
 ## Доступ к репозиторию
 
-Репозиторий приватный: https://github.com/kelleronchegg/secretbook
+Репозиторий публичный: https://github.com/kelleronchegg/secretbook
+
+Клонирование без авторизации:
+
+```bash
+git clone https://github.com/kelleronchegg/secretbook.git /opt/secretbook
+```
+
+Если репозиторий снова станет приватным, используйте один из вариантов ниже.
 
 Вариант 1 — администратора добавляют в collaborators (достаточно прав read), и он клонирует репозиторий под своим аккаунтом.
 
@@ -42,7 +50,7 @@ git -C /opt/secretbook config core.sshCommand \
 
 Последняя команда нужна, чтобы последующие `git pull` из `deploy.sh` тоже использовали deploy key.
 
-Вариант 3 — сделать репозиторий публичным: секретов в нём нет, и он клонируется по HTTPS без авторизации.
+Вариант 3 — сделать репозиторий публичным (секретов в нём нет, клонируется по HTTPS без авторизации).
 
 ## Первый запуск
 
@@ -52,8 +60,8 @@ sudo apt update
 sudo apt install -y git docker.io docker-compose-v2
 sudo usermod -aG docker "$USER"      # затем выйти и зайти по SSH заново
 
-# 2. Клонировать репозиторий (один из вариантов доступа выше)
-git clone git@github.com:kelleronchegg/secretbook.git /opt/secretbook
+# 2. Клонировать репозиторий
+git clone https://github.com/kelleronchegg/secretbook.git /opt/secretbook
 cd /opt/secretbook
 
 # 3. Положить секреты
